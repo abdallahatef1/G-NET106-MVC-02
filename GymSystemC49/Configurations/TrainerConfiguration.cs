@@ -9,6 +9,12 @@ namespace GymSystemC49.Configurations
         public new void Configure(EntityTypeBuilder<Trainer> builder)
         {
             base.Configure(builder);
+
+            builder.Property(x => x.CreatedAt)
+                   .HasDefaultValueSql("GETDATE()");
+
+            builder.Property(x => x.HireDate)
+                   .HasDefaultValueSql("GETDATE()");
         }
     }
 }
